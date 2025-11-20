@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Port 2083 Credentials",
+  "version": "1.4",
+  "description": "Show credentials button for :2083 sites",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*:2083/*",
+    "http://protofy.amgdigitalagency.com/access/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
